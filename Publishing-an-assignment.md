@@ -22,7 +22,7 @@ Three places, and none of them sync to each other:
 2. `publication.yaml` in the assignment folder: `released`, `due`.
 3. **The header cell of the source notebook**: the "DSC 80, \<quarter\>" and "Due Date: \<date\>" lines.
 
-Number 3 is the one students actually see. Getting it wrong generates questions within about ten minutes.
+Number 3 is the one students actually see. Getting it wrong generates a Campuswire thread within about ten minutes.
 
 ---
 
@@ -134,7 +134,7 @@ After the deploy finishes:
 - Confirm `python lab-validation.py` runs.
 - Submit a deliberately broken `lab.py` to Gradescope and check the failure output is legible.
 
-Then post the release announcement in Slack, and **let the instructors know you're done. Thank you! 🙏**
+Then post the release announcement on Campuswire, and **let the instructors know you're done. Thank you! 🙏**
 
 ---
 

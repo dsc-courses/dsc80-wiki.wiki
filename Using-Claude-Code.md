@@ -67,7 +67,7 @@ Not skills, just asking:
 
 - **"Why does this student's test fail?"** Paste their code. Much faster than reading it cold at 11pm.
 - **"What changed in this student's grade since last week?"** It can diff the two CSVs and explain the delta in plain English.
-- **"Draft a Slack post announcing Lab 5 grades."** Then edit it. The tone always needs a pass.
+- **"Draft a Campuswire post announcing Lab 5 grades."** Then edit it. The tone always needs a pass.
 - **Explaining the tooling.** "What does `mkassignment check` actually run?" is answered faster by asking than by reading the script.
 
 ---

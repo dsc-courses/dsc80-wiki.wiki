@@ -188,7 +188,7 @@ git commit -m "final grades"
 git push
 ```
 
-Then **Regrade All Submissions** on Gradescope one last time, upload `data/dsc80-egrades.csv` to the registrar, and post the distribution charts in Slack.
+Then **Regrade All Submissions** on Gradescope one last time, upload `data/dsc80-egrades.csv` to the registrar, and post the distribution charts on Campuswire.
 
 ---
 

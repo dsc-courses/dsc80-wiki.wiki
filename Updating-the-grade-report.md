@@ -126,7 +126,7 @@ Slip days only actually *zero* anything once `end_of_quarter: true`, matching th
 
 **A whole category reads 0 for everyone.** Column-name mismatch. Compare the headers in `data/grades.csv` against what `configs.yaml` expects. A Gradescope assignment renamed to `Lab 01` or `Lab 1 (Pandas)` won't be found.
 
-**A student's score dropped after an update.** Check whether a category got enabled, or whether an assignment just crossed its counting deadline with that student ungraded. Both are legitimate; both are worth an explanation in Slack.
+**A student's score dropped after an update.** Check whether a category got enabled, or whether an assignment just crossed its counting deadline with that student ungraded. Both are legitimate; both are worth an explanation on Campuswire.
 
 **`ValueError` about weights.** `assignment_weights` has to sum to exactly 1.0.
 
