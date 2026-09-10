@@ -134,7 +134,7 @@ After the deploy finishes:
 - Confirm `python lab-validation.py` runs.
 - Submit a deliberately broken `lab.py` to Gradescope and check the failure output is legible.
 
-Then post the release announcement on Campuswire, and **let the instructors know you're done. Thank you! 🙏**
+Then post the release announcement on Campuswire.
 
 ---
 
