@@ -1,6 +1,6 @@
-Two of the routine jobs on this wiki have been packaged as [Claude Code](https://claude.com/claude-code) **skills** — a skill is just a Markdown file of instructions that Claude loads when you ask for that task by name. They cover the boring, repeatable path: releasing a lab whose content is already finished, and pushing out a mid-quarter grade update where nothing about the setup has changed.
+Two of the routine jobs on this wiki have been packaged as [Claude Code](https://claude.com/claude-code) **skills**. A skill is just a Markdown file of instructions that Claude loads when you ask for that task by name. They cover the boring, repeatable path: releasing a lab whose content is already finished, and pushing out a mid-quarter grade update where nothing about the setup has changed.
 
-**They are deliberately narrow.** Both skills stop and hand back to you the moment something needs a judgment call — a failing build, an ungraded category, a curve, anything that would change someone's grade. That boundary is the point. Use them to save yourself the fifteen minutes of copying directories and remembering which flag `cp` needs; don't use them to decide anything.
+**They are deliberately narrow.** Both skills stop and hand back to you the moment something needs a judgment call: a failing build, an ungraded category, a curve, anything that would change someone's grade. That boundary is the point. Use them to save yourself the fifteen minutes of copying directories and remembering which flag `cp` needs; don't use them to decide anything.
 
 You do not need to use any of this. Every page here works fine typed by hand.
 
@@ -20,7 +20,7 @@ mkdir -p dsc80-grades/.claude/skills
 cp -R dsc80-wiki/skills/update-grade-report dsc80-grades/.claude/skills/
 ```
 
-They may already be there — check `.claude/skills/` first. Start `claude` from that repo's root and type `/` to see them listed.
+They may already be there, so check `.claude/skills/` first. Start `claude` from that repo's root and type `/` to see them listed.
 
 **Note:** the private repo gitignores `.claude/`, so your copy of `publish-assignment` is local to your machine and everyone installs their own. `update-grade-report` *is* committed in `dsc80-grades`, so you get that one just by cloning. Either way, the copies in this wiki's `skills/` folder are the canonical ones.
 
@@ -34,7 +34,7 @@ Run from `dsc80-2026-su-private`. Covers Steps 2 through 6 of [[Publishing an as
 > publish lab 5
 ```
 
-What it will not do: write or fix questions, change due dates, upload the autograder zip to Gradescope, or trigger the website deploy. The last two are web UI actions — it'll remind you they're outstanding.
+What it will not do: write or fix questions, change due dates, upload the autograder zip to Gradescope, or trigger the website deploy. The last two are web UI actions, so it'll remind you they're outstanding.
 
 **Still check yourself before the deploy goes out:**
 
@@ -57,7 +57,7 @@ Run from `dsc80-grades`. Covers [[Updating the grade report]]: fetch the gradebo
 
 It'll ask whether another engagement week has closed, because nothing in the data can tell it that.
 
-What it will not do: enable a category, touch the curve or letter bins, flip `end_of_quarter`, or change weights and deadlines. Everything in [[End of quarter grades]] is off-limits to it by design — those decisions are worth a person's attention, and a wrong one is visible on 47 students' reports within a minute of the next regrade.
+What it will not do: enable a category, touch the curve or letter bins, flip `end_of_quarter`, or change weights and deadlines. Everything in [[End of quarter grades]] is off-limits to it by design. Those decisions are worth a person's attention, and a wrong one is visible on 47 students' reports within a minute of the next regrade.
 
 ---
 
@@ -65,9 +65,9 @@ What it will not do: enable a category, touch the curve or letter bins, flip `en
 
 Not skills, just asking:
 
-- **"Why does this student's test fail?"** — paste their code. Much faster than reading it cold at 11pm.
-- **"What changed in this student's grade since last week?"** — it can diff the two CSVs and explain the delta in plain English.
-- **"Draft a Campuswire post announcing Lab 5 grades."** — then edit it. The tone always needs a pass.
+- **"Why does this student's test fail?"** Paste their code. Much faster than reading it cold at 11pm.
+- **"What changed in this student's grade since last week?"** It can diff the two CSVs and explain the delta in plain English.
+- **"Draft a Slack post announcing Lab 5 grades."** Then edit it. The tone always needs a pass.
 - **Explaining the tooling.** "What does `mkassignment check` actually run?" is answered faster by asking than by reading the script.
 
 ---
@@ -83,4 +83,4 @@ Not skills, just asking:
 
 ## If you improve a skill
 
-The copies under `.claude/skills/` in each repo are the ones that run; the copies in this wiki's `skills/` folder are the reference. If you fix one, update both, and mention it on Campuswire so nobody's running a stale version.
+The copies under `.claude/skills/` in each repo are the ones that run; the copies in this wiki's `skills/` folder are the reference. If you fix one, update both, and mention it in Slack so nobody's running a stale version.

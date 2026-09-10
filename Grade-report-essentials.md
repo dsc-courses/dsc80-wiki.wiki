@@ -1,4 +1,4 @@
-The grade report is the thing students open on Gradescope to see where they stand — every category, every assignment, what's counted so far, and how many slip days they have left. It lives in [`dsc-courses/dsc80-grades`](https://github.com/dsc-courses/dsc80-grades).
+The grade report is the thing students open on Gradescope to see where they stand: every category, every assignment, what's counted so far, and how many slip days they have left. It lives in [`dsc-courses/dsc80-grades`](https://github.com/dsc-courses/dsc80-grades).
 
 Technically it's a Gradescope assignment whose "autograder" doesn't grade anything: it clones this repo, reads a committed CSV of processed grades, finds the submitting student's row, and renders their personal report as Gradescope test sections. Pushing a new CSV and hitting **Regrade All Submissions** updates everyone's report at once.
 
@@ -22,7 +22,7 @@ export email=YOUR_GRADESCOPE_EMAIL
 export password=YOUR_GRADESCOPE_PASSWORD
 ```
 
-These are your own Gradescope credentials — the scripts log in as you to download the gradebook and to seed submissions. Keep them in `.env`; nothing in this repo should ever have a password written into a tracked file.
+These are your own Gradescope credentials, so the scripts log in as you to download the gradebook and to seed submissions. Keep them in `.env`; nothing in this repo should ever have a password written into a tracked file.
 
 ---
 
@@ -43,7 +43,7 @@ Make a **Programming Assignment** on Gradescope called something like "Grade Rep
 
 **Set the due date in the past.** This prevents students from uploading their own files to it, which would otherwise let them run arbitrary code with access to the report data.
 
-Don't upload an autograder zip yet — that's Step 6.
+Don't upload an autograder zip yet; that's Step 6.
 
 ---
 
@@ -63,7 +63,7 @@ course_info:
   assignment_id: 8364326
 ```
 
-Also confirm `github_repo` points at the right repo — the autograder clones it by name at grading time.
+Also confirm `github_repo` points at the right repo, since the autograder clones it by name at grading time.
 
 ---
 
@@ -89,7 +89,7 @@ bash setup/build.sh
 
 That produces `autograder/autograder.zip`. Upload it to the Gradescope assignment from Step 3.
 
-**You only ever have to do this once.** The zip clones the repo fresh every time it grades, so updated grades reach students by pushing a new CSV — not by rebuilding or re-uploading anything.
+**You only ever have to do this once.** The zip clones the repo fresh every time it grades, so updated grades reach students by pushing a new CSV, not by rebuilding or re-uploading anything.
 
 ---
 
@@ -120,14 +120,14 @@ The Summer 2026 weights, for reference:
 | Midterm | 20% |
 | Final | 25% |
 
-> ⚠️ **Never enable a category before it's fully graded.** A student whose submission exists but hasn't been graded scores 0, not "pending" — so flipping `final_project.enabled` early docks everyone who isn't graded yet the entire 10%. Wait until Gradescope shows every submission scored.
+> ⚠️ **Never enable a category before it's fully graded.** A student whose submission exists but hasn't been graded scores 0, not "pending," so flipping `final_project.enabled` early docks everyone who isn't graded yet the entire 10%. Wait until Gradescope shows every submission scored.
 
 ### `counting_mode`
 
 This decides which graded assignments count toward the running total:
 
-- **`auto`** (what we use) — an assignment counts once its score is real *and* its submission window has closed, based on `deadlines.due` plus `late_window_days`. Nothing to bump weekly; assignments appear on their own as deadlines pass.
-- **`manual`** — count exactly the first `num_labs` / `num_projects` / `num_checkpoints` and ignore the calendar. Use this if the deadlines aren't reliable, or to deliberately hold something back.
+- **`auto`** (what we use): an assignment counts once its score is real *and* its submission window has closed, based on `deadlines.due` plus `late_window_days`. Nothing to bump weekly; assignments appear on their own as deadlines pass.
+- **`manual`**: count exactly the first `num_labs` / `num_projects` / `num_checkpoints` and ignore the calendar. Use this if the deadlines aren't reliable, or to deliberately hold something back.
 
 Engagement is always manual: `engagement.weeks_closed` is the one number you bump by hand each week, because engagement has no deadline to key off.
 
@@ -135,9 +135,9 @@ Engagement is always manual: `engagement.weeks_closed` is the one number you bum
 
 Worth knowing so you don't waste an afternoon:
 
-- `curving.enabled`, `gap_multiplier`, `search_window`, `min_gap`, `anchors`, `target_gpa`, `gpa_tolerance` — **nothing reads these.** They're parameters for an automatic curve-finding routine inherited from `dsc10-grades` that this pipeline never calls. Only `curving.manual_bins` is live.
-- `exceptions.score_substitutions` — declared, with a commented example, but not implemented.
-- `slip_days.categories` and `slip_days.allocation` — descriptive. The eligible categories and the reverse-chronological order are both hardcoded in the code.
+- `curving.enabled`, `gap_multiplier`, `search_window`, `min_gap`, `anchors`, `target_gpa`, `gpa_tolerance`: **nothing reads these.** They're parameters for an automatic curve-finding routine inherited from `dsc10-grades` that this pipeline never calls. Only `curving.manual_bins` is live.
+- `exceptions.score_substitutions`: declared, with a commented example, but not implemented.
+- `slip_days.categories` and `slip_days.allocation`: descriptive. The eligible categories and the reverse-chronological order are both hardcoded in the code.
 
 ---
 
@@ -153,13 +153,13 @@ python3 utils/submit.py                        # everyone in data/grades.csv
 
 It needs `data/grades.csv` to exist, so run a fetch first (see [[Updating the grade report]]).
 
-Check your own report on Gradescope. If it renders, you're set up — move on to the weekly routine.
+Check your own report on Gradescope. If it renders, you're set up. Move on to the weekly routine.
 
 ---
 
 ## Troubleshooting
 
-**`Gradescope login failed`** — check `.env`. The file needs the `export ` prefix on each line, and the password can't be an SSO login; the scripts use Gradescope's own email/password form.
+**`Gradescope login failed`**. Check `.env`. The file needs the `export ` prefix on each line, and the password can't be an SSO login; the scripts use Gradescope's own email/password form.
 
 **The autograder log shows a git clone failure.** Either the deploy key wasn't added to the repo, or `github_repo` in `configs.yaml` is wrong. The clone output is written to the log in the Gradescope autograder output.
 

@@ -1,4 +1,4 @@
-Once a lab or project is built and checked, publishing it means three things: getting the student files into the public repo, uploading the autograder to Gradescope, and adding a link on the course website. None of it is automated — do the steps in order.
+Once a lab or project is built and checked, publishing it means three things: getting the student files into the public repo, uploading the autograder to Gradescope, and adding a link on the course website. None of it is automated, so do the steps in order.
 
 This page assumes the assignment already builds cleanly. If it doesn't, start at [[Developing an assignment]].
 
@@ -6,9 +6,9 @@ This page assumes the assignment already builds cleanly. If it doesn't, start at
 
 Open three windows:
 
-- **`dsc80-2026-su-private`** — where you'll run commands
-- **`dsc80-2026-su`** (branch `main`) — where student files go
-- **`dsc80-2026-su-website`** (branch `gh-pages`) — the website
+- **`dsc80-2026-su-private`**: where you'll run commands
+- **`dsc80-2026-su`** (branch `main`): where student files go
+- **`dsc80-2026-su-website`** (branch `gh-pages`): the website
 
 Verify the branch in each one before you touch anything, and pull all three. The website in particular drifts constantly, since lectures get pushed to it several times a week.
 
@@ -18,11 +18,11 @@ Verify the branch in each one before you touch anything, and pull all three. The
 
 Three places, and none of them sync to each other:
 
-1. `vars.yaml` in the private repo — `quarter`, and the due date that assignment interpolates from.
-2. `publication.yaml` in the assignment folder — `released`, `due`.
-3. **The header cell of the source notebook** — the "DSC 80, \<quarter\>" and "Due Date: \<date\>" lines.
+1. `vars.yaml` in the private repo: `quarter`, and the due date that assignment interpolates from.
+2. `publication.yaml` in the assignment folder: `released`, `due`.
+3. **The header cell of the source notebook**: the "DSC 80, \<quarter\>" and "Due Date: \<date\>" lines.
 
-Number 3 is the one students actually see. Getting it wrong generates a Campuswire thread within about ten minutes.
+Number 3 is the one students actually see. Getting it wrong generates questions within about ten minutes.
 
 ---
 
@@ -33,19 +33,19 @@ cd dsc80-2026-su-private/labs/lab01
 make check
 ```
 
-Wait for `All checks passed! 🙌`. Never hand-edit anything in `build/` — it gets regenerated.
+Wait for `All checks passed! 🙌`. Never hand-edit anything in `build/`; it gets regenerated.
 
 You'll use three things from this:
 
-- `build/student/` — everything students get
-- `build/student/lab-validation.py` — included in the above; students run it to check their work
-- `build/autograder/autograder.zip` — the Gradescope upload
+- `build/student/`: everything students get
+- `build/student/lab-validation.py`: included in the above; students run it to check their work
+- `build/autograder/autograder.zip`: the Gradescope upload
 
 ---
 
 ## Step 3: Copy the built files to the public repo
 
-> ⚠️ **Copy `build/student/`, never `src/`.** `src/` contains everything listed under `autograder_files:` in the notebook config — for Lab 9, that's `data/titanic_holdout.csv`. Publishing from `src/` hands students the holdout set the autograder grades them against.
+> ⚠️ **Copy `build/student/`, never `src/`.** `src/` contains everything listed under `autograder_files:` in the notebook config. For Lab 9, that's `data/titanic_holdout.csv`. Publishing from `src/` hands students the holdout set the autograder grades them against.
 
 From the assignment folder:
 
@@ -56,7 +56,7 @@ cp -R build/student/. "$DEST"/          # lab.ipynb, lab.py, lab-validation.py, 
 cp -L src/environment.yaml "$DEST"/     # -L because it's a symlink into common/
 ```
 
-`environment.yaml` is the one file that isn't in `build/student/`, so it gets copied separately. The `-L` matters — without it you copy a symlink that points at nothing once it's in the other repo. It's byte-identical for every lab.
+`environment.yaml` is the one file that isn't in `build/student/`, so it gets copied separately. The `-L` matters. Without it you copy a symlink that points at nothing once it's in the other repo. It's byte-identical for every lab.
 
 Then verify before committing:
 
@@ -74,7 +74,7 @@ git commit -m "pushing lab 1"
 git push
 ```
 
-Short, lowercase commit messages are the convention here — `pushing lab 8/9` is a real one.
+Short, lowercase commit messages are the convention here; `pushing lab 8/9` is a real one.
 
 ---
 
@@ -82,10 +82,10 @@ Short, lowercase commit messages are the convention here — `pushing lab 8/9` i
 
 All in the web UI; there's no script for this.
 
-1. Create a **Programming Assignment** named exactly as students will see it — `Lab 1`, `Project 1`, `Project 1 - Checkpoint`.
+1. Create a **Programming Assignment** named exactly as students will see it: `Lab 1`, `Project 1`, `Project 1 - Checkpoint`.
 2. Upload `build/autograder/autograder.zip` as the autograder.
 3. Set the due date to match Step 1. For labs, also set the late due date to cover the redemption window.
-4. For a project checkpoint, upload `build/autograder-checkpoint/autograder-checkpoint.zip` instead — it contains only the tests tagged `checkpoint`.
+4. For a project checkpoint, upload `build/autograder-checkpoint/autograder-checkpoint.zip` instead. It contains only the tests tagged `checkpoint`.
 5. Submit your own solution `lab.py` as a test and confirm you get 100%.
 
 > ⚠️ **The assignment name has to match what the grade report expects.** It looks for columns named `Lab 1`, `Project 1 - Checkpoint`, and so on, straight out of the Gradescope gradebook export. A name like `Lab 01` or `Lab 1 (Pandas)` means the grade report silently doesn't find it. See [[Grade report essentials]].
@@ -94,7 +94,7 @@ All in the web UI; there's no script for this.
 
 ## Step 5: Add the link to the website schedule
 
-The schedule generator writes each event's `name`, `title`, and date, but **not** its `url:` — so without this step the lab shows up on [dsc80.com](https://dsc80.com) as plain text with no link.
+The schedule generator writes each event's `name`, `title`, and date, but **not** its `url:`, so without this step the lab shows up on [dsc80.com](https://dsc80.com) as plain text with no link.
 
 Pull first:
 
@@ -121,7 +121,7 @@ git commit -m "add lab 1 link"
 git push origin gh-pages
 ```
 
-> ⚠️ **Pushing does not deploy.** The site is built by a `workflow_dispatch` GitHub Action — someone with write access has to trigger it by hand from the repo's Actions tab. Until they do, your change is on `gh-pages` but not on dsc80.com. See [[Updating the course website]].
+> ⚠️ **Pushing does not deploy.** The site is built by a `workflow_dispatch` GitHub Action, and someone with write access has to trigger it by hand from the repo's Actions tab. Until they do, your change is on `gh-pages` but not on dsc80.com. See [[Updating the course website]].
 
 ---
 
@@ -130,11 +130,11 @@ git push origin gh-pages
 After the deploy finishes:
 
 - Click the link from the schedule and confirm it opens the right folder.
-- Open `lab.ipynb` on DataHub and run the first few cells — this catches missing data files better than anything else.
+- Open `lab.ipynb` on DataHub and run the first few cells. This catches missing data files better than anything else.
 - Confirm `python lab-validation.py` runs.
 - Submit a deliberately broken `lab.py` to Gradescope and check the failure output is legible.
 
-Then post the release announcement on Campuswire, and **let the instructors know you're done. Thank you! 🙏**
+Then post the release announcement in Slack, and **let the instructors know you're done. Thank you! 🙏**
 
 ---
 

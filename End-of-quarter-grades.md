@@ -38,7 +38,7 @@ This one switch turns on three things at once:
 - **Slip-day zeroing.** Late work that couldn't be covered by a slip day is set to 0, per the syllabus line about slip days being applied automatically at the end of the quarter.
 - **Letter grades**, using the standard UC bins unless you've set a curve.
 
-It also changes the wording throughout the report — engagement switches to "N weeks credited," and dropped labs are labelled as dropped.
+It also changes the wording throughout the report: engagement switches to "N weeks credited," and dropped labs are labelled as dropped.
 
 ```bash
 python src/calculate_grades.py
@@ -76,7 +76,7 @@ Two things to verify after the run:
 - **No student's midterm went down.** Redemption may only help.
 - The number who improved is plausible. In Summer 2026 it was 34 of 46, with the mean midterm proportion moving from 0.590 to 0.760.
 
-If the file is missing or nothing matches the configured question numbers, redemption is skipped entirely with a warning — which is the right behavior. Better no redemption than everyone graded off a half-read file.
+If the file is missing or nothing matches the configured question numbers, redemption is skipped entirely with a warning, which is the right behavior. Better no redemption than everyone graded off a half-read file.
 
 ---
 
@@ -86,11 +86,11 @@ If the file is missing or nothing matches the configured question numbers, redem
 python src/make_grade_summary.py
 ```
 
-This writes `data/grade_summary.csv` — everyone in one table, sorted by score, with a `Diff` column showing the gap to the student above. It also prints the current letter distribution and the five largest gaps as candidate boundaries.
+This writes `data/grade_summary.csv`: everyone in one table, sorted by score, with a `Diff` column showing the gap to the student above. It also prints the current letter distribution and the five largest gaps as candidate boundaries.
 
 **How to read it:** sort by score, run down the `Diff` column, and look for a big number. That's a natural place to put a cutoff, because it separates two clusters rather than splitting one.
 
-> ⚠️ **There is no automatic curving in this repo.** `configs.yaml` has `curving.enabled`, `gap_multiplier`, `search_window`, `min_gap`, `anchors`, `target_gpa`, and `gpa_tolerance` — **none of them are read by anything.** They're parameters for a curve-finding routine inherited from `dsc10-grades` that this pipeline never calls. The only curving key that does anything is `manual_bins`.
+> ⚠️ **There is no automatic curving in this repo.** `configs.yaml` has `curving.enabled`, `gap_multiplier`, `search_window`, `min_gap`, `anchors`, `target_gpa`, and `gpa_tolerance`. **None of them are read by anything.** They're parameters for a curve-finding routine inherited from `dsc10-grades` that this pipeline never calls. The only curving key that does anything is `manual_bins`.
 
 Once the instructors have decided on boundaries, put them in:
 
@@ -110,7 +110,7 @@ curving:
     'F': 0
 ```
 
-Order matters — the letter lookup walks these top-down and returns the first cutoff the score meets. Re-run `calculate_grades.py` so the letters use the new bins, then regenerate the summary.
+Order matters, because the letter lookup walks these top-down and returns the first cutoff the score meets. Re-run `calculate_grades.py` so the letters use the new bins, then regenerate the summary.
 
 ---
 
@@ -133,7 +133,7 @@ Related exception keys that do work: `slip_day_grants` (extra slip days for one 
 
 ## Step 6: Grading options and the egrades file
 
-Download the registrar's roster and save it as `data/roster.csv`. It's joined on **Student ID**, not email — the roster doesn't have emails.
+Download the registrar's roster and save it as `data/roster.csv`. It's joined on **Student ID**, not email, because the roster doesn't have emails.
 
 ```bash
 python src/make_egrades.py
@@ -148,7 +148,7 @@ Writes `data/dsc80-egrades.csv`, formatted to upload to the registrar directly. 
 | `S` | `S` if B- or better, else `U` |
 | `I` | `I`, regardless of scale |
 
-The script hard-fails if the grade column is missing or entirely blank, and it **omits and names** anyone in the gradebook who isn't on the roster — they dropped, and submitting a grade for someone who dropped is worse than leaving them out. Read that list; if a name on it shouldn't be there, fix the roster before uploading.
+The script hard-fails if the grade column is missing or entirely blank, and it **omits and names** anyone in the gradebook who isn't on the roster. They dropped, and submitting a grade for someone who dropped is worse than leaving them out. Read that list; if a name on it shouldn't be there, fix the roster before uploading.
 
 The report itself becomes grade-option-aware too, so a P/NP student sees "Pass" rather than a letter.
 
@@ -172,7 +172,7 @@ Writes seven PNGs to `pics/`:
 | `final_project_distribution.png` | Project 4 scores |
 | `projects_distribution.png` | Projects 1–3 |
 
-These are meant to be shared with students, so they're deliberately plain: one series per chart, one color, values labelled on the bars. The three distribution charts exclude students who scored 0, since non-submitters pile into a spike at zero that squashes the actual range — the count excluded is stated in a footnote.
+These are meant to be shared with students, so they're deliberately plain: one series per chart, one color, values labelled on the bars. The three distribution charts exclude students who scored 0, since non-submitters pile into a spike at zero that squashes the actual range. The count excluded is stated in a footnote.
 
 Use `score_distribution_plain.png` if the curve isn't public yet.
 
@@ -188,7 +188,7 @@ git commit -m "final grades"
 git push
 ```
 
-Then **Regrade All Submissions** on Gradescope one last time, upload `data/dsc80-egrades.csv` to the registrar, and post the distribution charts on Campuswire.
+Then **Regrade All Submissions** on Gradescope one last time, upload `data/dsc80-egrades.csv` to the registrar, and post the distribution charts in Slack.
 
 ---
 

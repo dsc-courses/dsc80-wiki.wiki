@@ -1,6 +1,6 @@
 Lecture notebooks live in the private repo and get published to two places: the public repo, so students can open them on DataHub, and the website, as rendered HTML.
 
-**Read this whole page before running anything.** The lecture tooling is the least maintained part of this course's infrastructure — several scripts still point at a different course's folders and a previous instructor's home directory. What follows is the working path, with the traps marked.
+**Read this whole page before running anything.** The lecture tooling is the least maintained part of this course's infrastructure. Several scripts still point at a different course's folders and a previous instructor's home directory. What follows is the working path, with the traps marked.
 
 ---
 
@@ -20,7 +20,7 @@ Pull all three.
 
 Open the lecture in Jupyter, **restart the kernel and run all cells**, and save.
 
-Some cells raise errors on purpose — run those too, since we want the traceback visible in the published version. If you hit an error that *isn't* intentional, stop and ask before publishing.
+Some cells raise errors on purpose, so run those too, since we want the traceback visible in the published version. If you hit an error that *isn't* intentional, stop and ask before publishing.
 
 ---
 
@@ -36,7 +36,7 @@ For each lecture, this:
 
 - copies `lecNN/` into the public repo
 - strips the `celltoolbar` line so students don't see the cell-tag bar
-- creates `lecNN-live.ipynb` — the same notebook with all outputs cleared, for lecturing from
+- creates `lecNN-live.ipynb`, the same notebook with all outputs cleared, for lecturing from
 - converts both to HTML
 - copies the folder to the website under `resources/lectures/lecNN/`
 - prints a YAML snippet and copies it to your clipboard
@@ -49,7 +49,7 @@ For each lecture, this:
 > website_path = Path("../2026-q1wi-mds-website/resources/lectures")
 > ```
 >
-> `259r` is a different course's lecture folder — this quarter's lectures are in `lectures/su26/`. The other two point at an MDS course that doesn't exist in this workspace. **Fix all three before running**, or the script writes nothing useful (or worse, writes somewhere unexpected).
+> `259r` is a different course's lecture folder; this quarter's lectures are in `lectures/su26/`. The other two point at an MDS course that doesn't exist in this workspace. **Fix all three before running**, or the script writes nothing useful (or worse, writes somewhere unexpected).
 
 It needs `docopt`, `pyperclip`, `nbformat`, and `nbconvert` installed.
 
@@ -93,7 +93,7 @@ git commit -m "add lecture NN"
 git push origin gh-pages
 ```
 
-If git makes you pull before the second push, that's expected — they're the same repo on two branches:
+If git makes you pull before the second push, that's expected, because they're the same repo on two branches:
 
 ```bash
 git pull --no-rebase
@@ -125,14 +125,14 @@ Cells tagged `dev` are dropped (they're for development-only imports), every oth
 
 > ⚠️ If two included topics contain files with the same name, **the last one listed wins and overwrites the earlier one.** Watch out for two topics that both ship a `data/example.csv`.
 
-`scripts/clean-include-directories <notebook.ipynb> <directory>` prunes unused files from an include folder. It **deletes** any file whose name doesn't appear as a substring anywhere in the notebook's raw text — so a file referenced only through a variable will be deleted, and a file whose name is a substring of another won't be. Look at what it's about to remove.
+`scripts/clean-include-directories <notebook.ipynb> <directory>` prunes unused files from an include folder. It **deletes** any file whose name doesn't appear as a substring anywhere in the notebook's raw text, so a file referenced only through a variable will be deleted, and a file whose name is a substring of another won't be. Look at what it's about to remove.
 
 ---
 
 ## Scripts to avoid unless you've read them
 
-- **`make lec`, `make deploy`, `make setup-lec`** in the private repo's root Makefile. `PUBLIC` and `WEBSITE` point at `../2026-q1wi-mds` and `../2026-q1wi-mds-website` — a different course, and neither directory exists here. `make deploy` also calls `make push` in the website repo, which has no Makefile at all. `LECTURES` points at `lectures/259r`, so `make setup-lec` copies the shared CSS and utils into the wrong folder.
-- **`scripts/deploy-lecture`** hardcodes `PUBLIC_REPO_PATH = "/Users/eldridge/workbench/dsc80-2025-fa"` — a previous instructor's machine, a previous quarter. It also renders slides to PDF through headless Chrome, which you probably don't want by accident.
+- **`make lec`, `make deploy`, `make setup-lec`** in the private repo's root Makefile. `PUBLIC` and `WEBSITE` point at `../2026-q1wi-mds` and `../2026-q1wi-mds-website`, a different course, and neither directory exists here. `make deploy` also calls `make push` in the website repo, which has no Makefile at all. `LECTURES` points at `lectures/259r`, so `make setup-lec` copies the shared CSS and utils into the wrong folder.
+- **`scripts/deploy-lecture`** hardcodes `PUBLIC_REPO_PATH = "/Users/eldridge/workbench/dsc80-2025-fa"`, a previous instructor's machine and a previous quarter. It also renders slides to PDF through headless Chrome, which you probably don't want by accident.
 - **`scripts/remove_dsc80_links.py`** globs `lectures/259r` (wrong folder), and its docstring disagrees with what it actually strips. It also rewrites notebooks with plain `json.dump`, which reformats them wholesale and produces enormous diffs.
 
-None of these are hard to fix — they just need their paths repointed at Summer 2026. If you fix one, please update this page.
+None of these are hard to fix; they just need their paths repointed at Summer 2026. If you fix one, please update this page.

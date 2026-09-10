@@ -1,4 +1,4 @@
-[practice.dsc80.com](https://practice.dsc80.com) hosts past DSC 80 exams as browsable practice problems, with solutions. The repo is `dsc-courses/practice.dsc80.com`, and it's a static site generator built specifically for this — a Python script that turns Markdown problems into the published HTML in `docs/`.
+[practice.dsc80.com](https://practice.dsc80.com) hosts past DSC 80 exams as browsable practice problems, with solutions. The repo is `dsc-courses/practice.dsc80.com`, and it's a static site generator built specifically for this: a Python script that turns Markdown problems into the published HTML in `docs/`.
 
 The usual task is: an exam just finished, put it on the site.
 
@@ -22,7 +22,7 @@ You also need `pandoc` installed (`brew install pandoc` on a Mac).
 problems/<quarter>-<exam>/       one .md per question
 pages/exams/<quarter>-<exam>.yml the exam's config
 index.md                          the front page table
-docs/                             GENERATED — the published site
+docs/                             GENERATED, the published site
 ```
 
 Never hand-edit anything in `docs/`. It's regenerated wholesale.
@@ -79,7 +79,7 @@ problems:
   - su26-final/su26-final-q02
 ```
 
-`context` is what students read at the top of the page, and it's the thing that makes the practice useful — the time limit and allowed resources are the whole point of practicing under exam conditions. Copy the phrasing from an existing exam.
+`context` is what students read at the top of the page, and it's the thing that makes the practice useful. The time limit and allowed resources are the whole point of practicing under exam conditions. Copy the phrasing from an existing exam.
 
 ---
 
@@ -92,7 +92,7 @@ python run.py index                    # just the front-page index
 python run.py listen                   # watch files and rebuild on save
 ```
 
-`listen` is the one to use while you're writing — it watches the `.yml` and all its problem files and regenerates the page each time you save. Refresh the browser to see changes.
+`listen` is the one to use while you're writing. It watches the `.yml` and all its problem files and regenerates the page each time you save. Refresh the browser to see changes.
 
 ---
 
@@ -123,7 +123,7 @@ git commit -m "add su26 final"
 git push
 ```
 
-**Commit the `docs/` folder** — it's generated, but it's also what GitHub Pages serves. Leaving it out means nothing changes on the live site.
+**Commit the `docs/` folder.** It's generated, but it's also what GitHub Pages serves. Leaving it out means nothing changes on the live site.
 
 ---
 
@@ -142,6 +142,6 @@ The `context` field is the place for these, and the existing exams all say some 
 
 **The page renders but the solutions don't show.** Check `show_solution: true` in the `.yml`, and that your solution blocks use `# BEGIN SOLUTION` / `# END SOLUTION` exactly.
 
-**A question is missing from the built page.** It's probably not listed under `problems:` in the `.yml`, or the path is off — entries are `<folder>/<filename>` with no `.md` extension.
+**A question is missing from the built page.** It's probably not listed under `problems:` in the `.yml`, or the path is off; entries are `<folder>/<filename>` with no `.md` extension.
 
 **Bubbles render as literal text.** You're missing the space: `( )` not `()`.

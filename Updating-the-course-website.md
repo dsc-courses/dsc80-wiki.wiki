@@ -4,7 +4,7 @@
 
 ## ⚠️ Pushing does not deploy
 
-The site is built by a GitHub Action with **`workflow_dispatch` as its only trigger** — there is no push trigger. Your commit sits on `gh-pages` doing nothing until someone with write access opens the repo's **Actions** tab and runs the workflow by hand.
+The site is built by a GitHub Action with **`workflow_dispatch` as its only trigger**. There is no push trigger. Your commit sits on `gh-pages` doing nothing until someone with write access opens the repo's **Actions** tab and runs the workflow by hand.
 
 This surprises everyone at least once. If your change isn't live, check whether the deploy was ever triggered before you start debugging Jekyll.
 
@@ -74,7 +74,7 @@ days:
 ---
 ```
 
-`type:` is what styles the entry — `lecture`, `lab`, `proj`, `disc`, `exam`, `canceled`.
+`type:` is what styles the entry: `lecture`, `lab`, `proj`, `disc`, `exam`, `canceled`.
 
 Most of the time you're hand-editing these: adding a `url:` when a lab goes out, an `html:` when a lecture is published, or a one-off announcement. That's normal and expected.
 
@@ -87,7 +87,7 @@ python scripts/generate_modules.py scripts/schedule_su26.csv
 
 Run it **from the repo root**, not from `scripts/`. It reads a CSV export of the course calendar (columns `Week`, `Week Title`, `Date`, `Lecture`, `Discussion`, `Lab Due`, `Project Due`, `Readings`, …) and writes one `_modules/week-NN.md` per week.
 
-> ⚠️ **Only run this on weeks that haven't happened yet.** It overwrites each week's file completely, and it only ever writes four keys per event — `name`, `type`, `title`, `reading`. Every `url:`, `html:`, `practice:`, and `solutions:` line is hand-added afterward, so re-running it over a past week silently deletes every link on the schedule for that week.
+> ⚠️ **Only run this on weeks that haven't happened yet.** It overwrites each week's file completely, and it only ever writes four keys per event: `name`, `type`, `title`, `reading`. Every `url:`, `html:`, `practice:`, and `solutions:` line is hand-added afterward, so re-running it over a past week silently deletes every link on the schedule for that week.
 
 If you need to regenerate a mid-quarter week, copy the existing file somewhere first and paste the links back in afterward.
 
@@ -111,7 +111,7 @@ hometown: San Diego, CA
 A sentence or two of bio.
 ```
 
-`role` drives which section of `staff.md` they appear in — `Instructor`, `TA`, `Tutor`, or `Mascot`. There's a parallel `_staffersnobio/` with name-and-photo-only versions, used for the homepage banner.
+`role` drives which section of `staff.md` they appear in: `Instructor`, `TA`, `Tutor`, or `Mascot`. There's a parallel `_staffersnobio/` with name-and-photo-only versions, used for the homepage banner.
 
 ---
 
@@ -123,4 +123,4 @@ A sentence or two of bio.
 
 **Git won't let me push.** You probably just pushed the `main` branch of the same repo. Run `git pull --no-rebase`, then push.
 
-**The whole week's links vanished.** Someone re-ran `generate_modules.py` over a past week. Recover them from git history — `git log -p _modules/week-NN.md`.
+**The whole week's links vanished.** Someone re-ran `generate_modules.py` over a past week. Recover them from git history with `git log -p _modules/week-NN.md`.
